@@ -1,0 +1,16 @@
+{
+  "id": "titan.units",
+  "name": "Unit Converter",
+  "version": "1.0.0",
+  "author": "Titan Labs",
+  "description": "Live unit conversion for length, mass and temperature with exact factors and instant swap.",
+  "category": "application",
+  "entry": "src/main.tsx",
+  "icon": "ruler",
+  "permissions": [],
+  "dependencies": [],
+  "minTitanVersion": "0.2.0",
+  "maxTitanVersion": "2.0.0",
+  "tags": ["units", "converter", "tools"],
+  "publisher": "Titan Labs"
+}

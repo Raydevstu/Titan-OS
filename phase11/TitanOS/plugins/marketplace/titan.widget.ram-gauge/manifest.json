@@ -1,0 +1,16 @@
+{
+  "id": "titan.widget.ram-gauge",
+  "name": "RAM Gauge",
+  "version": "1.0.0",
+  "author": "Titan Labs",
+  "description": "A dashboard RAM usage gauge fed live by the monitoring pipeline, added to the active dashboard on install.",
+  "category": "widget",
+  "entry": "",
+  "icon": "memory-stick",
+  "permissions": ["monitoring.read"],
+  "dependencies": [],
+  "minTitanVersion": "0.2.0",
+  "maxTitanVersion": "2.0.0",
+  "tags": ["widget", "ram", "monitoring", "gauge"],
+  "publisher": "Titan Labs"
+}

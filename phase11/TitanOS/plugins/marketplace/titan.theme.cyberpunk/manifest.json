@@ -1,0 +1,16 @@
+{
+  "id": "titan.theme.cyberpunk",
+  "name": "Cyberpunk",
+  "version": "1.0.0",
+  "author": "Titan Labs",
+  "description": "Neon magenta primary on charcoal surfaces: terminal-grade contrast for night sessions.",
+  "category": "theme",
+  "entry": "",
+  "icon": "palette",
+  "permissions": [],
+  "dependencies": [],
+  "minTitanVersion": "0.2.0",
+  "maxTitanVersion": "2.0.0",
+  "tags": ["theme", "cyberpunk", "neon"],
+  "publisher": "Titan Labs"
+}

@@ -1,0 +1,9 @@
+[package]
+name = "plugin-runtime"
+version = "0.2.0"
+edition = "2021"
+description = "TitanOS plugin manifest validation and permission model for the Phase 4 plugin framework"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }

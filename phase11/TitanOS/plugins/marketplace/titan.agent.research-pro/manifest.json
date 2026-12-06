@@ -1,0 +1,16 @@
+{
+  "id": "titan.agent.research-pro",
+  "name": "Research Pro Agent",
+  "version": "1.0.0",
+  "author": "Titan Labs",
+  "description": "A research specialist agent for the Agent Registry: memory-grounded context capture and structured research summaries.",
+  "category": "agent",
+  "entry": "",
+  "icon": "bot",
+  "permissions": ["memory.read"],
+  "dependencies": [],
+  "minTitanVersion": "0.2.0",
+  "maxTitanVersion": "2.0.0",
+  "tags": ["agent", "research", "memory"],
+  "publisher": "Titan Labs"
+}

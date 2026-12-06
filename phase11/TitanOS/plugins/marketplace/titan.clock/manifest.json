@@ -1,0 +1,16 @@
+{
+  "id": "titan.clock",
+  "name": "Titan Clock",
+  "version": "1.1.0",
+  "author": "Titan Labs",
+  "description": "Live clock application: analog dial, digital readout, world time zones and a session-elapsed counter.",
+  "category": "application",
+  "entry": "src/main.tsx",
+  "icon": "clock",
+  "permissions": [],
+  "dependencies": [],
+  "minTitanVersion": "0.2.0",
+  "maxTitanVersion": "2.0.0",
+  "tags": ["clock", "time", "zones"],
+  "publisher": "Titan Labs"
+}

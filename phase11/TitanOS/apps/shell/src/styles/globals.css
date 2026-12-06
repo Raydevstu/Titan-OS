@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * TitanOS design tokens (ShadCN convention).
+ * Values are HSL triplets consumed by tailwind.config.ts.
+ */
+@layer base {
+  :root {
+    --background: 224 71% 97%;
+    --foreground: 224 71% 6%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 71% 6%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71% 6%;
+    --primary: 243 75% 59%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 92%;
+    --secondary-foreground: 224 47% 12%;
+    --muted: 220 14% 93%;
+    --muted-foreground: 220 9% 42%;
+    --accent: 224 60% 92%;
+    --accent-foreground: 224 47% 12%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 87%;
+    --input: 220 13% 87%;
+    --ring: 243 75% 59%;
+    --radius: 0.5rem;
+    color-scheme: light;
+  }
+
+  .dark {
+    --background: 228 42% 7%;
+    --foreground: 224 40% 94%;
+    --card: 228 38% 10%;
+    --card-foreground: 224 40% 94%;
+    --popover: 228 38% 11%;
+    --popover-foreground: 224 40% 94%;
+    --primary: 236 89% 70%;
+    --primary-foreground: 230 60% 8%;
+    --secondary: 227 28% 16%;
+    --secondary-foreground: 224 30% 88%;
+    --muted: 227 25% 15%;
+    --muted-foreground: 223 14% 62%;
+    --accent: 227 28% 19%;
+    --accent-foreground: 224 35% 92%;
+    --destructive: 0 72% 56%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 227 22% 19%;
+    --input: 227 22% 19%;
+    --ring: 236 89% 70%;
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family:
+      Inter,
+      system-ui,
+      -apple-system,
+      'Segoe UI',
+      Roboto,
+      'Helvetica Neue',
+      Arial,
+      sans-serif;
+    overflow: hidden;
+  }
+}
+
+/* Thin scrollbars for shell surfaces (VS Code style) */
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.35) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted-foreground) / 0.35);
+    border-radius: 9999px;
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "titan.template.executive",
+  "name": "Executive Dashboard Template",
+  "version": "1.0.0",
+  "author": "Titan Labs",
+  "description": "A three-widget executive overview: CPU, RAM and Disk in one at-a-glance dashboard, created on install.",
+  "category": "template",
+  "entry": "",
+  "icon": "layout-dashboard",
+  "permissions": ["dashboard.create"],
+  "dependencies": [],
+  "minTitanVersion": "0.2.0",
+  "maxTitanVersion": "2.0.0",
+  "tags": ["template", "dashboard", "executive"],
+  "publisher": "Titan Labs"
+}

@@ -1,0 +1,9 @@
+[package]
+name = "event-core"
+version = "0.2.0"
+edition = "2021"
+description = "TitanOS event envelope types and routing primitives shared across services"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }

@@ -1,0 +1,13 @@
+{
+  "id": "titan.hello-titan",
+  "name": "Hello Titan",
+  "version": "1.0.0",
+  "author": "Titan Team",
+  "description": "Phase 4 example plugin: a sandboxed application that greets the platform, exercises the permission system and meters its own event-bus usage.",
+  "category": "application",
+  "entry": "src/main.tsx",
+  "icon": "puzzle",
+  "permissions": ["notes.read"],
+  "dependencies": [],
+  "minTitanVersion": "0.2.0"
+}

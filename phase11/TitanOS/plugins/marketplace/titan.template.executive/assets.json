@@ -1,0 +1,9 @@
+{
+  "dashboardName": "Executive Overview",
+  "description": "CPU, RAM and Disk in one at-a-glance dashboard (marketplace template).",
+  "widgets": [
+    { "type": "metrics.cpu" },
+    { "type": "metrics.ram" },
+    { "type": "metrics.disk" }
+  ]
+}
