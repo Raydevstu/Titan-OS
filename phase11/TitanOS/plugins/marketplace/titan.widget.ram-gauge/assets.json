@@ -1,0 +1,10 @@
+{
+  "type": "marketplace.ram-gauge",
+  "title": "RAM Gauge (Marketplace)",
+  "description": "RAM usage gauge installed from the marketplace.",
+  "icon": "memory-stick",
+  "metric": "ram",
+  "chart": "gauge",
+  "unit": "MB",
+  "refreshPolicy": "realtime"
+}

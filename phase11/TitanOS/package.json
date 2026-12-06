@@ -1,0 +1,48 @@
+{
+  "name": "titanos",
+  "private": true,
+  "version": "0.2.0",
+  "description": "TitanOS Workspace - enterprise multi-app desktop framework (Tauri 2 + React 19 + Rust)",
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "dev:shell": "pnpm --filter @titan/shell dev",
+    "build:shell": "pnpm --filter @titan/shell build",
+    "preview:shell": "pnpm --filter @titan/shell preview",
+    "dev:desktop": "pnpm --filter @titan/shell tauri dev",
+    "build:desktop": "pnpm --filter @titan/shell build && pnpm --filter @titan/shell tauri build",
+    "test": "turbo run test && vitest run --config vitest.integration.config.ts",
+    "test:coverage": "turbo run test:coverage",
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.{ts,tsx,css,md,json,yml,yaml}\"",
+    "typecheck": "turbo run typecheck",
+    "e2e": "playwright test",
+    "verify": "pnpm lint && pnpm typecheck && pnpm build && pnpm test",
+    "test:integration": "vitest run --config vitest.integration.config.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@playwright/test": "^1.49.1",
+    "eslint": "^9.17.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "prettier": "^3.4.2",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.2",
+    "vitest": "^3.0.5"
+  },
+  "dependencies": {
+    "@titan/core-agent-system": "workspace:*",
+    "@titan/core-dashboard-engine": "workspace:*",
+    "@titan/core-marketplace": "workspace:*",
+    "@titan/core-memory-engine": "workspace:*",
+    "@titan/core-monitoring-engine": "workspace:*",
+    "@titan/core-project-engine": "workspace:*",
+    "@titan/infrastructure-database": "workspace:*"
+  }
+}

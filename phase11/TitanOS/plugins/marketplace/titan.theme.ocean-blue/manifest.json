@@ -1,0 +1,16 @@
+{
+  "id": "titan.theme.ocean-blue",
+  "name": "Ocean Blue",
+  "version": "1.0.0",
+  "author": "Titan Labs",
+  "description": "Deep ocean palette: cyan-teal primary over calm blues, applied live to the shell tokens.",
+  "category": "theme",
+  "entry": "",
+  "icon": "palette",
+  "permissions": [],
+  "dependencies": [],
+  "minTitanVersion": "0.2.0",
+  "maxTitanVersion": "2.0.0",
+  "tags": ["theme", "ocean", "blue"],
+  "publisher": "Titan Labs"
+}

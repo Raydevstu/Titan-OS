@@ -1,0 +1,10 @@
+[package]
+name = "monitoring-core"
+version = "0.5.0"
+edition = "2021"
+description = "TitanOS Phase 5 monitoring platform: sysinfo collector and metrics snapshot model (009 spec)"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+sysinfo = "0.32"

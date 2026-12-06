@@ -1,0 +1,8 @@
+{
+  "service": "github",
+  "endpoints": [
+    "https://api.github.com",
+    "https://uploads.github.com"
+  ],
+  "documentation": "GitHub REST API v3: issues, pull requests, repository metadata and status feeds over HTTPS."
+}

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default capability for the TitanOS main window. Phase 3+ IPC commands register here as they land.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

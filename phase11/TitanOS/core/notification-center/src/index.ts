@@ -1,0 +1,1 @@
+export { NotificationCenterService } from './service';

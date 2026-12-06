@@ -1,0 +1,16 @@
+{
+  "id": "titan.connector.github",
+  "name": "GitHub Connector",
+  "version": "1.0.0",
+  "author": "Titan Labs",
+  "description": "REST endpoint descriptor for GitHub: issues, pull requests and repository metadata over HTTPS.",
+  "category": "connector",
+  "entry": "",
+  "icon": "plug",
+  "permissions": ["network.http"],
+  "dependencies": [],
+  "minTitanVersion": "0.2.0",
+  "maxTitanVersion": "2.0.0",
+  "tags": ["connector", "github", "integration"],
+  "publisher": "Titan Labs"
+}
