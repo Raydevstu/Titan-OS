@@ -124,7 +124,9 @@ export const DEFAULT_EVENT_PRIORITIES: Readonly<Record<KnownEventType, EventPrio
   SYSTEM_READY: 'high',
   SYSTEM_SHUTDOWN: 'critical',
   SYSTEM_ERROR: 'critical',
-  SYSTEM_RECOVERY: 'critical',
+  // Routine boot-time session recovery marker — not a failure. Downgraded from
+  // 'critical' (was flooding the console with SYSTEM_RECOVERY alerts on web runtime).
+  SYSTEM_RECOVERY: 'normal',
   WORKSPACE_CREATED: 'normal',
   WORKSPACE_LOADED: 'normal',
   WORKSPACE_RENAMED: 'normal',

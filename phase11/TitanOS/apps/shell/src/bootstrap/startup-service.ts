@@ -1,7 +1,7 @@
 import { ShellRuntime } from '@titan/core-shell';
 import { getEventBus } from '@titan/core-event-bus';
 import { installTitanAPIGlobal } from '@titan/sdk';
-import { useSettingsStore, useShellStore } from '@titan/state';
+import { useSettingsStore, useShellStore, useWindowStore } from '@titan/state';
 import { createJSONStorage } from 'zustand/middleware';
 import { getLogger } from '@titan/logging';
 import { appLifecycle, appRegistry } from '../host/app-registry';
@@ -13,6 +13,7 @@ import { shellService } from '../services/shell-service';
 import { notificationService } from '../services/notification-service';
 import { layoutService, publishLayoutSaved } from '../services/layout-service';
 import { workspaceService } from '../services/workspace-service';
+import { windowService } from '../services/window-service';
 import { getShellDatabase, runDatabaseHealthCheck } from '../services/database-service';
 import { initPluginService } from '../services/plugin-service';
 import { initMonitoringService } from '../services/monitoring-service';
@@ -255,6 +256,12 @@ export class StartupService {
     const restored = workspaceService.engine.restoreSession(workspace.id);
     this.runtime.reportRecovery(restored);
     this.runtime.advance('recover');
+
+    // Fresh workspaces used to boot into an empty pane; open Welcome so first-run
+    // users land on the guided entry point instead of a blank screen.
+    if (!restored && useWindowStore.getState().totalTabs() === 0) {
+      windowService.openApp({ appId: 'titan.welcome' });
+    }
 
     // Stage 15: autosave wiring + ready
     layoutService.init();

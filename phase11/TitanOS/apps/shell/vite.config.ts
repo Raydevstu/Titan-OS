@@ -22,5 +22,18 @@ export default defineConfig({
     outDir: 'dist',
     sourcemap: true,
     target: 'es2022',
+    chunkSizeWarningLimit: 1200,
+    rollupOptions: {
+      output: {
+        // Keep heavy third-party libs in their own chunks so the main bundle
+        // stays small and the build doesn't balloon memory usage (prod OOM fix).
+        manualChunks: {
+          monaco: ['monaco-editor'],
+          echarts: ['echarts/core', 'echarts/charts', 'echarts/components', 'echarts/renderers'],
+          sqlite: ['@sqlite.org/sqlite-wasm'],
+          vendor: ['react', 'react-dom', 'zustand', 'lucide-react'],
+        },
+      },
+    },
   },
 });

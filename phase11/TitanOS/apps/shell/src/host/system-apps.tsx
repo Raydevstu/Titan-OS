@@ -1,18 +1,22 @@
+import { lazy } from 'react';
 import type { ComponentType } from 'react';
 import type { RegisteredApp } from '@titan/types';
-import { AgentsView } from '../views/AgentsView';
-import { AppCatalogView } from '../views/AppCatalogView';
-import { DashboardView } from '../views/DashboardView';
-import { MarketplaceView } from '../views/MarketplaceView';
-import { MemoryView } from '../views/MemoryView';
-import { NotepadView } from '../views/NotepadView';
-import { PluginsView } from '../views/PluginsView';
-import { ProjectView } from '../views/ProjectView';
-import { SettingsView } from '../views/SettingsView';
-import { StickyNotesView } from '../views/StickyNotesView';
-import { SystemMonitorView } from '../views/SystemMonitorView';
-import { WelcomeView } from '../views/WelcomeView';
-import { WorkspaceManagerView } from '../views/WorkspaceManagerView';
+
+// Lazy-loaded views (chunk-split fix for the production build OOM): Monaco,
+// ECharts and SQLite-WASM-backed views are only fetched when their tab opens.
+const WelcomeView = lazy(() => import('../views/WelcomeView').then((m) => ({ default: m.WelcomeView })));
+const WorkspaceManagerView = lazy(() => import('../views/WorkspaceManagerView').then((m) => ({ default: m.WorkspaceManagerView })));
+const AppCatalogView = lazy(() => import('../views/AppCatalogView').then((m) => ({ default: m.AppCatalogView })));
+const PluginsView = lazy(() => import('../views/PluginsView').then((m) => ({ default: m.PluginsView })));
+const SystemMonitorView = lazy(() => import('../views/SystemMonitorView').then((m) => ({ default: m.SystemMonitorView })));
+const DashboardView = lazy(() => import('../views/DashboardView').then((m) => ({ default: m.DashboardView })));
+const NotepadView = lazy(() => import('../views/NotepadView').then((m) => ({ default: m.NotepadView })));
+const StickyNotesView = lazy(() => import('../views/StickyNotesView').then((m) => ({ default: m.StickyNotesView })));
+const MemoryView = lazy(() => import('../views/MemoryView').then((m) => ({ default: m.MemoryView })));
+const ProjectView = lazy(() => import('../views/ProjectView').then((m) => ({ default: m.ProjectView })));
+const AgentsView = lazy(() => import('../views/AgentsView').then((m) => ({ default: m.AgentsView })));
+const MarketplaceView = lazy(() => import('../views/MarketplaceView').then((m) => ({ default: m.MarketplaceView })));
+const SettingsView = lazy(() => import('../views/SettingsView').then((m) => ({ default: m.SettingsView })));
 
 /**
  * System applications shipped with the Core Shell (015 section 6 lists
@@ -168,7 +172,11 @@ export const SYSTEM_APPS: readonly RegisteredApp[] = [
   },
 ];
 
-/** Component map backing the app host (entry -> React component). */
+/**
+ * Component map backing the app host (entry -> React component).
+ * All entries are React.lazy — consumers must render them inside a <Suspense>
+ * boundary (AppHost provides the fallback).
+ */
 export const APP_COMPONENTS: Readonly<Record<string, ComponentType>> = {
   'views/WelcomeView': WelcomeView,
   'views/WorkspaceManagerView': WorkspaceManagerView,

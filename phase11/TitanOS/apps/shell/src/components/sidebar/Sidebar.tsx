@@ -64,7 +64,7 @@ export function Sidebar() {
     { id: 'notepad', label: 'Notepad', icon: FileText, phase: null, action: () => openApp('titan.notepad') },
     { id: 'sticky-notes', label: 'Sticky Notes', icon: StickyNote, phase: null, action: () => openApp('titan.sticky-notes') },
     { id: 'benchmarks', label: 'Benchmarks', icon: Gauge, phase: 12, action: () => undefined },
-    { id: 'plugins', label: 'Plugins', icon: Puzzle, phase: 4, action: () => undefined },
+    { id: 'plugins', label: 'Plugins', icon: Puzzle, phase: null, action: () => openApp('titan.plugins') },
     { id: 'settings', label: 'Settings', icon: Settings, phase: null, action: () => openApp('titan.settings') },
   ];
 

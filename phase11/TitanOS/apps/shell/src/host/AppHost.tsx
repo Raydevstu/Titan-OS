@@ -1,4 +1,4 @@
-import { Component, useEffect, type ErrorInfo, type ReactNode } from 'react';
+import { Component, Suspense, useEffect, type ErrorInfo, type ReactNode } from 'react';
 import { usePluginStore } from '@titan/state';
 import type { RegisteredApp } from '@titan/types';
 import { appLifecycle } from './app-registry';
@@ -48,7 +48,16 @@ export function AppHost({ appId, suspended = false }: AppHostProps) {
   const AppComponent = component;
   return (
     <AppErrorBoundary appId={app.id} appName={app.name}>
-      <AppComponent />
+      {/* System views are React.lazy chunks; show a lightweight spinner while loading. */}
+      <Suspense
+        fallback={
+          <div className="flex h-full w-full items-center justify-center">
+            <div className="h-6 w-6 animate-spin rounded-full border-2 border-border border-t-primary" />
+          </div>
+        }
+      >
+        <AppComponent />
+      </Suspense>
     </AppErrorBoundary>
   );
 }
